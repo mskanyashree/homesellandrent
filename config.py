@@ -10,5 +10,5 @@ GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD", "")
 SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 587
 SMTP_TIMEOUT_SECONDS = 3
-DATABASE_PATH = os.getenv("DATABASE_PATH", "instance/bookings.sqlite3")
+DATABASE_PATH = os.getenv("DATABASE_PATH", "/tmp/bookings.sqlite3")
 GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "")
