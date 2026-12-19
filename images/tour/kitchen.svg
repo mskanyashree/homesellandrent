@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" role="img" aria-label="Sample kitchen panorama placeholder">
+  <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e8dcff"/><stop offset="1" stop-color="#c9b0e5"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#c9b1d6"/><stop offset="1" stop-color="#6f547d"/></linearGradient></defs>
+  <path fill="url(#wall)" d="M0 0h2000v660H0z"/><path fill="url(#floor)" d="M0 660h2000v340H0z"/>
+  <path fill="#8f77a3" d="M180 190h560v260H180z"/><path fill="#bba8ca" d="M205 215h235v210H205zM465 215h250v210H465z"/>
+  <path fill="#f5eff9" d="M170 450h620v46H170z"/><path fill="#795d8e" d="M220 496h35v190h-35zM700 496h35v190h-35z"/>
+  <path fill="#a28cad" d="M920 260h760v190H920z"/><path fill="#eee7f5" d="M950 290h310v130H950zM1290 290h360v130h-360z"/>
+  <path fill="#735986" d="M960 450h730v55H960z"/><path fill="#51405f" d="M1000 505h38v175h-38zM1620 505h38v175h-38z"/>
+  <text x="1000" y="900" fill="#fff" font-family="Arial,sans-serif" font-size="54" text-anchor="middle" letter-spacing="8">SAMPLE 360° PLACEHOLDER · KITCHEN</text>
+</svg>

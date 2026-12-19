@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare indicative home loan rates and estimate your monthly EMI with E-Housing.">
+  <title>Home Loans | E-Housing</title>
+  <style>
+    .loan-documents { display: grid; gap: 20px; }
+    .loan-document-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .loan-document-group { margin: 0; padding: 0; border: 0; }
+    .loan-document-group legend { margin-bottom: 12px; font: 700 17px/1.3 "Manrope", sans-serif; }
+    .loan-document-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .loan-document-list label { display: flex; align-items: flex-start; gap: 10px; color: #34443b; font-size: 13px; font-weight: 500; line-height: 1.5; cursor: pointer; }
+    .loan-document-list input { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--green); }
+    .loan-document-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .loan-document-progress progress { width: min(100%, 300px); height: 12px; accent-color: var(--green); }
+    .loan-money-note { margin: 0; padding: 16px 18px; border: 1px solid var(--blue-border); border-radius: 12px; background: var(--blue-soft); color: #34443b; }
+    @media (max-width: 700px) { .loan-document-groups { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="E-Housing home">E-<span>Housing</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="buy.html">Buy</a>
+        <a href="rent.html">Rent</a>
+        <a class="active" href="loan.html" aria-current="page">Home Loan</a>
+        <a href="owner-dashboard.html">Sell Property</a>
+        <a href="favorites.html">Wishlist</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-buttons">
+        <a class="favorites-link" href="favorites.html">♡ Wishlist <span class="favorites-count">0</span></a>
+        <a class="login-btn" href="login.html">Login</a>
+        <a class="btn btn-small" href="register.html">Register <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main class="listing-main">
+    <section class="listing-banner">
+      <div class="container">
+        <p class="eyebrow eyebrow-dark">PLAN YOUR NEXT MOVE</p>
+        <h1>Home Loan &amp; Bank Partners</h1>
+        <p>Compare indicative partner details, estimate an EMI and explore your eligibility.</p>
+      </div>
+    </section>
+    <section class="section loan-section">
+      <div class="container">
+        <div class="loan-section-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark">BANK PARTNERS</p>
+            <h2>Explore home loan options</h2>
+          </div>
+          <p class="loan-disclaimer">Indicative rates, check with the bank</p>
+        </div>
+        <div class="bank-card-grid" id="bank-partners"></div>
+        <p class="demo-disclaimer">Rates, tenure and fees are sample indicative figures for demonstration only. Contact each bank to verify current terms, eligibility and charges.</p>
+      </div>
+    </section>
+
+    <section class="section loan-tools-section">
+      <div class="container loan-tools-grid">
+        <section class="loan-panel" aria-labelledby="emi-title">
+          <p class="eyebrow eyebrow-dark">EMI ESTIMATOR</p>
+          <h2 id="emi-title">Plan your monthly payment</h2>
+          <div class="loan-slider-field">
+            <div class="loan-slider-label"><label for="loan-amount">Loan amount</label><output id="loan-amount-value" for="loan-amount"></output></div>
+            <input id="loan-amount" type="range" min="500000" max="30000000" step="100000" value="5000000">
+          </div>
+          <div class="loan-slider-field">
+            <div class="loan-slider-label"><label for="loan-rate">Interest rate</label><output id="loan-rate-value" for="loan-rate"></output></div>
+            <input id="loan-rate" type="range" min="6" max="14" step="0.05" value="8.5">
+          </div>
+          <div class="loan-slider-field">
+            <div class="loan-slider-label"><label for="loan-tenure">Tenure</label><output id="loan-tenure-value" for="loan-tenure"></output></div>
+            <input id="loan-tenure" type="range" min="5" max="30" step="1" value="20">
+          </div>
+          <div class="emi-results" aria-live="polite">
+            <div><span>Monthly EMI</span><strong id="monthly-emi">—</strong></div>
+            <div><span>Total interest</span><strong id="total-interest">—</strong></div>
+            <div><span>Total payment</span><strong id="total-payment">—</strong></div>
+          </div>
+          <div class="loan-chart-wrap">
+            <canvas id="emi-chart" role="img" aria-label="Donut chart showing principal and interest breakdown"></canvas>
+            <p id="chart-fallback" class="empty-note" hidden>Chart display is unavailable, but the EMI estimates are shown above.</p>
+          </div>
+        </section>
+
+        <section class="loan-panel eligibility-panel" aria-labelledby="eligibility-title">
+          <p class="eyebrow eyebrow-dark">ELIGIBILITY ESTIMATE</p>
+          <h2 id="eligibility-title">Check an estimated loan amount</h2>
+          <form id="eligibility-form" class="loan-form">
+            <label class="form-field" for="eligibility-income">Monthly income (₹)
+              <input id="eligibility-income" name="income" type="number" min="0" step="1000" required value="100000">
+            </label>
+            <label class="form-field" for="eligibility-emis">Existing monthly EMIs (₹)
+              <input id="eligibility-emis" name="emis" type="number" min="0" step="500" required value="0">
+            </label>
+            <label class="form-field" for="eligibility-age">Age
+              <input id="eligibility-age" name="age" type="number" min="18" max="70" required value="30">
+            </label>
+            <label class="form-field" for="eligibility-tenure">Requested tenure (years)
+              <input id="eligibility-tenure" name="tenure" type="number" min="1" max="30" required value="20">
+            </label>
+            <button class="btn" type="submit">Estimate eligibility</button>
+          </form>
+          <div class="eligibility-result" id="eligibility-result" role="status" aria-live="polite">Enter your details to see an estimate.</div>
+          <p class="demo-disclaimer">This simple estimate is not a loan offer or approval. Banks apply their own income, credit and age criteria.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="section loan-section" aria-labelledby="loan-documents-title">
+      <div class="container loan-documents" id="loan-documents">
+        <div class="loan-section-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark">PREPARE YOUR PAPERWORK</p>
+            <h2 id="loan-documents-title">Documents Required for Home Loan</h2>
+          </div>
+        </div>
+        <label class="form-field" for="loan-applicant-type">Applicant type
+          <select id="loan-applicant-type">
+            <option value="salaried">Salaried</option>
+            <option value="self-employed">Self-employed</option>
+          </select>
+        </label>
+        <div class="loan-document-progress">
+          <strong id="loan-document-progress-text" aria-live="polite">0 of 15 documents ready</strong>
+          <progress id="loan-document-progress" max="15" value="0" aria-label="Documents ready"></progress>
+        </div>
+        <p id="loan-document-storage-status" class="loan-apply-status" role="status" aria-live="polite"></p>
+        <div class="loan-document-groups">
+          <fieldset class="loan-panel loan-document-group" data-document-group="common">
+            <legend>Common documents</legend>
+            <ul class="loan-document-list">
+              <li><label><input type="checkbox" data-document-id="application-form">Filled loan application form</label></li>
+              <li><label><input type="checkbox" data-document-id="photos">Passport-size photos</label></li>
+              <li><label><input type="checkbox" data-document-id="identity-proof">Identity proof (Aadhaar, PAN, passport, or voter ID)</label></li>
+              <li><label><input type="checkbox" data-document-id="address-proof">Address proof (Aadhaar, utility bill, or passport)</label></li>
+              <li><label><input type="checkbox" data-document-id="pan-card">PAN card</label></li>
+            </ul>
+          </fieldset>
+          <fieldset class="loan-panel loan-document-group" data-document-group="salaried">
+            <legend>Salaried applicant</legend>
+            <ul class="loan-document-list">
+              <li><label><input type="checkbox" data-document-id="salary-slips">Last 3 to 6 months' salary slips</label></li>
+              <li><label><input type="checkbox" data-document-id="form-16">Form 16 (last 2 years)</label></li>
+              <li><label><input type="checkbox" data-document-id="salary-bank-statements">Last 6 to 12 months' bank statements</label></li>
+              <li><label><input type="checkbox" data-document-id="employment-letter">Employment or appointment letter</label></li>
+            </ul>
+          </fieldset>
+          <fieldset class="loan-panel loan-document-group" data-document-group="self-employed" hidden>
+            <legend>Self-employed applicant</legend>
+            <ul class="loan-document-list">
+              <li><label><input type="checkbox" data-document-id="income-tax-returns">Last 2 to 3 years' ITR with computation of income</label></li>
+              <li><label><input type="checkbox" data-document-id="financial-statements">Profit and loss statement and balance sheet</label></li>
+              <li><label><input type="checkbox" data-document-id="business-proof">Business proof (GST registration, licence)</label></li>
+              <li><label><input type="checkbox" data-document-id="business-bank-statements">Last 12 months' bank statements</label></li>
+            </ul>
+          </fieldset>
+          <fieldset class="loan-panel loan-document-group" data-document-group="property">
+            <legend>Property documents</legend>
+            <ul class="loan-document-list">
+              <li><label><input type="checkbox" data-document-id="sale-agreement">Sale agreement or allotment letter</label></li>
+              <li><label><input type="checkbox" data-document-id="title-deed">Title deed</label></li>
+              <li><label><input type="checkbox" data-document-id="building-plan">Approved building plan</label></li>
+              <li><label><input type="checkbox" data-document-id="encumbrance-certificate">Encumbrance certificate</label></li>
+              <li><label><input type="checkbox" data-document-id="property-tax">Property tax receipts</label></li>
+              <li><label><input type="checkbox" data-document-id="builders-noc">Builder's NOC (for under-construction property)</label></li>
+            </ul>
+          </fieldset>
+        </div>
+        <p class="loan-money-note"><strong>Money required:</strong> Plan for a down payment of 10% to 25% of the property value and a processing fee of about 0.25% to 1% of the loan.</p>
+      </div>
+    </section>
+
+    <section class="section loan-section" aria-labelledby="compare-banks-title">
+      <div class="container">
+        <p class="eyebrow eyebrow-dark">SIDE BY SIDE</p>
+        <h2 id="compare-banks-title">Compare Banks</h2>
+        <div class="admin-table-wrap loan-table-wrap">
+          <table class="admin-table loan-table">
+            <caption>Partner home loan rate ranges, sorted by lowest indicative starting rate</caption>
+            <thead><tr><th scope="col">Bank</th><th scope="col">Interest rate range</th><th scope="col">Maximum tenure</th><th scope="col">Processing fee</th></tr></thead>
+            <tbody id="bank-comparison"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section loan-apply-section" id="apply">
+      <div class="container loan-apply-card">
+        <div>
+          <p class="eyebrow eyebrow-dark">NEXT STEP</p>
+          <h2>Request a home loan callback</h2>
+          <p>Share your contact details and a preferred loan amount. This demo stores your request in this browser only; it is not sent to a bank.</p>
+        </div>
+        <form class="loan-form apply-form" id="loan-application-form" novalidate>
+          <label class="form-field" for="apply-name">Name
+            <input id="apply-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+          </label>
+          <label class="form-field" for="apply-phone">Phone
+            <input id="apply-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="\+?[0-9]{8,15}" title="Enter 8 to 15 digits, optionally prefixed with a plus sign." required>
+          </label>
+          <label class="form-field" for="apply-email">Email
+            <input id="apply-email" name="email" type="email" maxlength="120" autocomplete="email" required>
+          </label>
+          <label class="form-field" for="apply-city">City
+            <input id="apply-city" name="city" type="text" maxlength="80" autocomplete="address-level2" required>
+          </label>
+          <label class="form-field" for="apply-amount">Loan amount (₹)
+            <input id="apply-amount" name="loanAmount" type="number" min="100000" max="100000000" step="10000" required>
+          </label>
+          <p class="loan-apply-status" id="loan-apply-status" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit">Submit request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="logo footer-logo" href="index.html">E-<span>Housing</span></a><p>Your trusted property finder.</p></div>
+      <div class="footer-links"><a href="buy.html">Buy</a><a href="rent.html">Rent</a><a href="contact.html">Contact</a></div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/loan.js"></script>
+</body>
+</html>

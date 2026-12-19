@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-maps-api-key" content="{{ google_maps_api_key }}">
+  <meta name="description" content="View property details, facilities and location on E-Housing.">
+  <title>House Details | E-Housing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="house-page">
+  <header class="header">
+    <div class="container header-inner house-page-header">
+      <a class="logo" href="/index.html" aria-label="E-Housing home">E-<span>Housing</span></a>
+      <a class="view-all" href="/buy.html">← Back to properties</a>
+    </div>
+  </header>
+  <main class="container house-page-main">
+    <p class="house-loading" id="house-loading" role="status">Loading property details…</p>
+    <section class="house-not-found" id="house-not-found" role="alert" hidden>
+      <h1>House not found</h1>
+      <p>This listing may have been removed or the address may be incorrect.</p>
+      <a class="btn" href="/buy.html">Browse properties</a>
+    </section>
+    <article class="house-details" id="house-details" hidden></article>
+  </main>
+  <script src="/js/properties.js"></script>
+  <script src="/js/facilities-list.js"></script>
+  <script src="/js/map-with-directions.js"></script>
+  <script src="/js/house-details.js"></script>
+  <script src="/js/house-page.js"></script>
+</body>
+</html>

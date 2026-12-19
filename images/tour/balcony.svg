@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" role="img" aria-label="Sample balcony panorama placeholder">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9a2ec"/><stop offset=".65" stop-color="#f0d7ff"/><stop offset="1" stop-color="#b7a3d3"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#c9b2d8"/><stop offset="1" stop-color="#70547d"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h2000v660H0z"/><path fill="url(#floor)" d="M0 660h2000v340H0z"/>
+  <path fill="#83a98d" d="M0 510q220-120 420 0t420 0 420 0 420 0 420 0v180H0z"/><path fill="#688a75" d="M0 570q240-100 480 0t480 0 480 0 560 0v110H0z"/>
+  <path fill="none" stroke="#f5edff" stroke-width="22" d="M150 360v360M1850 360v360M150 430h1700M150 560h1700M150 690h1700"/>
+  <path fill="#805c92" d="M330 570h135v130H330zM420 520h120v180H420zM1500 560h140v140h-140z"/>
+  <text x="1000" y="900" fill="#fff" font-family="Arial,sans-serif" font-size="54" text-anchor="middle" letter-spacing="8">SAMPLE 360° PLACEHOLDER · BALCONY</text>
+</svg>

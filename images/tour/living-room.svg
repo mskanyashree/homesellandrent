@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" role="img" aria-label="Sample living room panorama placeholder">
+  <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#eadcff"/><stop offset="1" stop-color="#c5a6eb"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#c9a9dc"/><stop offset="1" stop-color="#76518f"/></linearGradient></defs>
+  <path fill="url(#wall)" d="M0 0h2000v660H0z"/><path fill="url(#floor)" d="M0 660h2000v340H0z"/>
+  <path fill="#f7efff" d="M220 130h450v330H220z"/><path fill="#a8d8e8" d="M245 155h400v280H245z"/><path stroke="#f7efff" stroke-width="24" d="M445 155v280M245 295h400"/>
+  <path fill="#805aa0" d="M820 490h600v170H820z"/><path fill="#a984c2" d="M760 550h740v110H760z"/><path fill="#624279" d="M800 650h40v145h-40zM1420 650h40v145h-40z"/>
+  <path fill="#986eae" d="M1540 190h240v330h-240z"/><path fill="#c7a6dd" d="M1580 230h160v240h-160z"/>
+  <text x="1000" y="900" fill="#fff" font-family="Arial,sans-serif" font-size="54" text-anchor="middle" letter-spacing="8">SAMPLE 360° PLACEHOLDER · LIVING ROOM</text>
+</svg>

@@ -1,0 +1,8 @@
+Open the E-Housing website
+
+1. Open File Explorer.
+2. Go to Downloads > home.zip (2) > housing.
+3. Find index.html.
+4. Double-click index.html to open the website in your browser.
+
+Keep the housing folder structure intact so the js, css, and image files remain in their folders.

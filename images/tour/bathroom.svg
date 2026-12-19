@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" role="img" aria-label="Sample bathroom panorama placeholder">
+  <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e5e5ff"/><stop offset="1" stop-color="#a9c7df"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#b2c4dc"/><stop offset="1" stop-color="#526a86"/></linearGradient></defs>
+  <path fill="url(#wall)" d="M0 0h2000v660H0z"/><path fill="url(#floor)" d="M0 660h2000v340H0z"/>
+  <path fill="#fafaff" d="M230 140h420v320H230z"/><path fill="#a7d8e5" d="M255 165h370v270H255z"/><path stroke="#fafaff" stroke-width="22" d="M440 165v270M255 300h370"/>
+  <path fill="#f7f5fc" d="M820 440h690v200q-18 80-100 80H920q-100-12-100-100z"/><path fill="#9fc6db" d="M870 470h590v110H870z"/>
+  <path fill="#816a99" d="M1570 210h230v330h-230z"/><path fill="#d2c8e3" d="M1600 240h170v270h-170z"/>
+  <text x="1000" y="900" fill="#fff" font-family="Arial,sans-serif" font-size="54" text-anchor="middle" letter-spacing="8">SAMPLE 360° PLACEHOLDER · BATHROOM</text>
+</svg>

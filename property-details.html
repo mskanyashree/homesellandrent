@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    const houseId = decodeURIComponent(window.location.hash.slice(1));
+    window.location.replace(houseId ? `/house/${encodeURIComponent(houseId)}` : "/buy.html");
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore featured properties in Karnataka on E-Housing.">
+  <title>Property Details | E-Housing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="E-Housing home">E-<span>Housing</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="buy.html">Buy</a>
+        <a href="rent.html">Rent</a>
+        <a href="loan.html">Home Loan</a>
+        <a href="owner-dashboard.html">Sell Property</a>
+        <a href="favorites.html">Wishlist</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-buttons">
+        <a class="favorites-link" href="favorites.html">♡ Wishlist <span class="favorites-count">0</span></a>
+        <a class="login-btn" href="login.html">Login</a>
+        <a class="btn btn-small" href="register.html">Register <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main class="listing-main">
+    <section class="listing-banner">
+      <div class="container">
+        <p class="eyebrow eyebrow-dark">A CLOSER LOOK</p>
+        <h1>Featured Property Details</h1>
+        <p>Explore the homes featured by E-Housing.</p>
+      </div>
+    </section>
+    <section class="section listing-section">
+      <div class="container">
+        <div class="property-grid" id="property-details-grid">
+          <article class="property-card" id="luxury-independent-house">
+            <div class="property-image"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85" alt="Contemporary independent house surrounded by greenery"><span class="badge">For Sale</span></div>
+            <div class="property-info">
+              <p class="property-type">INDEPENDENT HOUSE <span>·</span> MYSURU</p><h2>Luxury Independent House</h2>
+              <button class="favorite-btn" type="button" data-property-id="luxury-independent-house" aria-pressed="false">♡ Add to Favorites</button>
+              <p class="property-location">📍 Vijayanagar, Mysuru</p><p class="price">₹85,00,000</p>
+              <div class="property-meta"><span>🛏 3 beds</span><span>🚿 2 baths</span><span>📐 1,800 sq.ft</span></div>
+              <p class="detail-description">A welcoming independent home in Vijayanagar, Mysuru, with space for comfortable family living.</p>
+              <div class="seller-contact">
+                <h3>Seller Contact</h3>
+                <p><strong>Name:</strong> Demo Seller</p>
+                <p><strong>Phone:</strong> +91 XXXXX XXXXX <span>(replace with seller's number)</span></p>
+                <p><strong>Property Location:</strong> Vijayanagar, Mysuru, Karnataka</p>
+              </div>
+              <a class="btn hold-property-btn" href="booking.html?property=luxury-independent-house&amp;intent=buy">Start Purchase <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="property-card" id="modern-2bhk-apartment">
+            <div class="property-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Bright modern apartment interior with a comfortable living area"><span class="badge rent-badge">For Rent</span></div>
+            <div class="property-info">
+              <p class="property-type">APARTMENT <span>·</span> BENGALURU</p><h2>Modern 2BHK Apartment</h2>
+              <button class="favorite-btn" type="button" data-property-id="modern-2bhk-apartment" aria-pressed="false">♡ Add to Favorites</button>
+              <p class="property-location">📍 Whitefield, Bengaluru</p><p class="price">₹25,000<span class="price-period"> / month</span></p>
+              <div class="property-meta"><span>🛏 2 beds</span><span>🚿 2 baths</span><span>📐 1,200 sq.ft</span></div>
+              <p class="detail-description">A bright two-bedroom apartment in Whitefield, Bengaluru, available for rent.</p>
+              <div class="seller-contact">
+                <h3>Seller Contact</h3>
+                <p><strong>Name:</strong> Demo Seller</p>
+                <p><strong>Phone:</strong> +91 XXXXX XXXXX <span>(replace with seller's number)</span></p>
+                <p><strong>Property Location:</strong> Whitefield, Bengaluru, Karnataka</p>
+              </div>
+              <a class="btn hold-property-btn" href="booking.html?property=modern-2bhk-apartment">Request to Book <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="property-card" id="beautiful-family-villa">
+            <div class="property-image"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85" alt="Beautiful family villa with landscaped garden"><span class="badge">For Sale</span></div>
+            <div class="property-info">
+              <p class="property-type">VILLA <span>·</span> MANGALURU</p><h2>Beautiful Family Villa</h2>
+              <button class="favorite-btn" type="button" data-property-id="beautiful-family-villa" aria-pressed="false">♡ Add to Favorites</button>
+              <p class="property-location">📍 Mangaluru, Karnataka</p><p class="price">₹1,20,00,000</p>
+              <div class="property-meta"><span>🛏 4 beds</span><span>🚿 3 baths</span><span>📐 2,400 sq.ft</span></div>
+              <p class="detail-description">A spacious family villa in Mangaluru with four bedrooms and generous living space.</p>
+              <div class="seller-contact">
+                <h3>Seller Contact</h3>
+                <p><strong>Name:</strong> Demo Seller</p>
+                <p><strong>Phone:</strong> +91 XXXXX XXXXX <span>(replace with seller's number)</span></p>
+                <p><strong>Property Location:</strong> Mangaluru, Karnataka</p>
+              </div>
+              <a class="btn hold-property-btn" href="booking.html?property=beautiful-family-villa&amp;intent=buy">Start Purchase <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="property-card" id="garden-view-1bhk-apartment">
+            <div class="property-image"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Warm, sunlit apartment living room with garden views"><span class="badge rent-badge">For Rent</span></div>
+            <div class="property-info">
+              <p class="property-type">APARTMENT <span>·</span> BENGALURU</p><h2>Garden View 1BHK Apartment</h2>
+              <button class="favorite-btn" type="button" data-property-id="garden-view-1bhk-apartment" aria-pressed="false">♡ Add to Favorites</button>
+              <p class="property-location">📍 Jayanagar, Bengaluru</p><p class="price">₹18,000<span class="price-period"> / month</span></p>
+              <div class="property-meta"><span>🛏 1 bed</span><span>🚿 1 bath</span><span>📐 750 sq.ft</span></div>
+              <p class="detail-description">A comfortable one-bedroom apartment in Jayanagar, Bengaluru, with a bright living space and garden views.</p>
+              <div class="seller-contact"><h3>Seller Contact</h3><p><strong>Name:</strong> Demo Seller</p><p><strong>Phone:</strong> +91 XXXXX XXXXX <span>(replace with seller's number)</span></p><p><strong>Property Location:</strong> Jayanagar, Bengaluru, Karnataka</p></div>
+              <a class="btn hold-property-btn" href="booking.html?property=garden-view-1bhk-apartment">Request to Book <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="property-card" id="family-home-mysuru">
+            <div class="property-image"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Bright family home with a spacious, welcoming living room"><span class="badge rent-badge">For Rent</span></div>
+            <div class="property-info">
+              <p class="property-type">INDEPENDENT HOUSE <span>·</span> MYSURU</p><h2>Bright 3BHK Family Home</h2>
+              <button class="favorite-btn" type="button" data-property-id="family-home-mysuru" aria-pressed="false">♡ Add to Favorites</button>
+              <p class="property-location">📍 Saraswathipuram, Mysuru</p><p class="price">₹32,000<span class="price-period"> / month</span></p>
+              <div class="property-meta"><span>🛏 3 beds</span><span>🚿 2 baths</span><span>📐 1,650 sq.ft</span></div>
+              <p class="detail-description">A spacious three-bedroom family home in Saraswathipuram, Mysuru, with bright, comfortable living areas.</p>
+              <div class="seller-contact"><h3>Seller Contact</h3><p><strong>Name:</strong> Demo Seller</p><p><strong>Phone:</strong> +91 XXXXX XXXXX <span>(replace with seller's number)</span></p><p><strong>Property Location:</strong> Saraswathipuram, Mysuru, Karnataka</p></div>
+              <a class="btn hold-property-btn" href="booking.html?property=family-home-mysuru">Request to Book <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="property-card" id="lakeview-3bhk-apartment">
+            <div class="property-image"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85" alt="Modern apartment building with a bright, spacious interior"><span class="badge">For Sale</span></div>
+            <div class="property-info">
+              <p class="property-type">APARTMENT <span>·</span> BENGALURU</p><h2>Lakeview 3BHK Apartment</h2>
+              <button class="favorite-btn" type="button" data-property-id="lakeview-3bhk-apartment" aria-pressed="false">♡ Add to Favorites</button>
+              <p class="property-location">📍 Hebbal, Bengaluru</p><p class="price">₹78,00,000</p>
+              <div class="property-meta"><span>🛏 3 beds</span><span>🚿 2 baths</span><span>📐 1,550 sq.ft</span></div>
+              <p class="detail-description">A modern three-bedroom apartment in Hebbal, Bengaluru, offering generous space for comfortable city living.</p>
+              <div class="seller-contact"><h3>Seller Contact</h3><p><strong>Name:</strong> Demo Seller</p><p><strong>Phone:</strong> +91 XXXXX XXXXX <span>(replace with seller's number)</span></p><p><strong>Property Location:</strong> Hebbal, Bengaluru, Karnataka</p></div>
+              <a class="btn hold-property-btn" href="booking.html?property=lakeview-3bhk-apartment&amp;intent=buy">Start Purchase <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="property-card" id="courtyard-family-home">
+            <div class="property-image"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85" alt="Contemporary family home with a peaceful private courtyard"><span class="badge">For Sale</span></div>
+            <div class="property-info">
+              <p class="property-type">INDEPENDENT HOUSE <span>·</span> HUBBALLI</p><h2>Courtyard Family Home</h2>
+              <button class="favorite-btn" type="button" data-property-id="courtyard-family-home" aria-pressed="false">♡ Add to Favorites</button>
+              <p class="property-location">📍 Vidyanagar, Hubballi</p><p class="price">₹68,00,000</p>
+              <div class="property-meta"><span>🛏 3 beds</span><span>🚿 2 baths</span><span>📐 1,700 sq.ft</span></div>
+              <p class="detail-description">A contemporary three-bedroom independent home in Vidyanagar, Hubballi, with a peaceful private courtyard.</p>
+              <div class="seller-contact"><h3>Seller Contact</h3><p><strong>Name:</strong> Demo Seller</p><p><strong>Phone:</strong> +91 XXXXX XXXXX <span>(replace with seller's number)</span></p><p><strong>Property Location:</strong> Vidyanagar, Hubballi, Karnataka</p></div>
+              <a class="btn hold-property-btn" href="booking.html?property=courtyard-family-home&amp;intent=buy">Start Purchase <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+        <section class="reviews-section" id="property-reviews" aria-labelledby="reviews-title"></section>
+        <p class="details-back"><a class="view-all" href="buy.html">Browse properties for sale →</a><a class="view-all" href="rent.html">Browse rentals →</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer" id="contact">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="logo footer-logo" href="index.html">E-<span>Housing</span></a><p>Your trusted property finder in Karnataka.</p></div>
+      <div class="footer-links"><a href="index.html">Home</a><a href="index.html#why-us">About</a><a href="index.html#contact">Contact</a><a href="login.html">Login</a></div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <script src="js/properties.js"></script>
+  <script src="js/seller-listings.js"></script>
+  <script src="js/reviews.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/visits.js"></script>
+</body>
+</html>

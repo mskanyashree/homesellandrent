@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" role="img" aria-label="Sample bedroom panorama placeholder">
+  <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e8e4ff"/><stop offset="1" stop-color="#b9b4e1"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#c1bad5"/><stop offset="1" stop-color="#665b80"/></linearGradient></defs>
+  <path fill="url(#wall)" d="M0 0h2000v660H0z"/><path fill="url(#floor)" d="M0 660h2000v340H0z"/>
+  <path fill="#faf7ff" d="M300 120h380v320H300z"/><path fill="#9dd4e6" d="M325 145h330v270H325z"/><path stroke="#faf7ff" stroke-width="22" d="M490 145v270M325 280h330"/>
+  <path fill="#7f6d9d" d="M680 500h690v160H680z"/><path fill="#d5c9e8" d="M710 460h230v90H710zM970 460h230v90H970z"/><path fill="#8f7cab" d="M700 630h700v70H700z"/>
+  <path fill="#594b70" d="M730 690h36v115h-36zM1295 690h36v115h-36z"/><path fill="#927eac" d="M1510 220h220v360h-220z"/>
+  <text x="1000" y="900" fill="#fff" font-family="Arial,sans-serif" font-size="54" text-anchor="middle" letter-spacing="8">SAMPLE 360° PLACEHOLDER · BEDROOM</text>
+</svg>

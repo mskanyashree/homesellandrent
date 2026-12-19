@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create an E-Housing account.">
+  <title>Register | E-Housing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="E-Housing home">E-<span>Housing</span></a>
+      <a class="login-home-link" href="index.html">← Back to Home</a>
+    </div>
+  </header>
+  <main class="login-main">
+    <section class="login-card" aria-labelledby="register-title">
+      <a class="logo login-card-logo" href="index.html" aria-label="E-Housing home">E-<span>Housing</span></a>
+      <p class="eyebrow eyebrow-dark">JOIN E-HOUSING</p>
+      <h1 id="register-title">Create your account</h1>
+      <p class="login-subtitle">Start finding your place in Karnataka.</p>
+      <form class="login-form" id="register-form" novalidate>
+        <label class="form-field" for="name"><span>Full name</span><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="80"></label>
+        <label class="form-field" for="email"><span>Email address</span><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="120"></label>
+        <label class="form-field" for="mobile"><span>Mobile number</span><input id="mobile" name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" placeholder="+91 98765 43210" required></label>
+        <label class="form-field" for="password"><span>Password</span><span class="password-input"><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" data-toggle-password="password">Show</button></span></label>
+        <label class="form-field" for="confirm-password"><span>Confirm password</span><span class="password-input"><input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter your password" required><button class="password-toggle" type="button" aria-label="Show confirm password" aria-pressed="false" data-toggle-password="confirm-password">Show</button></span></label>
+        <label class="form-field" for="role"><span>I am a</span><select id="role" name="role" required><option>Buyer</option><option>Tenant</option><option>Property Owner</option></select></label>
+        <label class="remember-label"><input type="checkbox" name="terms" required> I agree to the <a href="about.html">demo terms and privacy notice</a>.</label>
+        <p id="register-error" class="listing-form-error" role="alert" hidden></p>
+        <button class="btn login-submit" type="submit">Create Account <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="form-note">Demo account only: profile data stays in this browser. Never use a real or reused password.</p>
+      <p class="signup-prompt">Already have an account? <a href="login.html">Log in</a></p>
+    </section>
+  </main>
+  <script src="js/properties.js"></script><script src="js/forms.js"></script>
+</body>
+</html>
